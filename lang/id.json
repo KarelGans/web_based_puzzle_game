@@ -1,0 +1,19 @@
+{
+  "start": "SENTUH UNTUK MULAI",
+  "ruleTime": "{n} DETIK",
+  "rulePieces": "SUSUN {n} KEPING",
+  "ruleHow": "SENTUH KEPING, LALU PAPAN",
+  "time": "WAKTU",
+  "placed": "TERPASANG",
+  "hintStart": "SENTUH KEPING UNTUK MULAI",
+  "hintPlace": "SENTUH PAPAN UNTUK MELETAKKAN",
+  "hintWrong": "BELUM BENAR - PERIKSA LAGI",
+  "win": "KAMU MENANG!",
+  "lose": "WAKTU HABIS!",
+  "fastest": "WAKTU TERCEPAT",
+  "seconds": "DETIK",
+  "noRecord": "BELUM ADA YANG MENANG",
+  "timeUsed": "WAKTU {n} DETIK",
+  "newRecord": "REKOR BARU!",
+  "correctOf": "BENAR {n}/{total}"
+}

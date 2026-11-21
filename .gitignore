@@ -1,0 +1,5 @@
+data/
+node_modules/
+.DS_Store
+# 117 MB: over GitHub's 100 MB file limit
+src/MASTER FILE/

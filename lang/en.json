@@ -1,0 +1,19 @@
+{
+  "start": "PRESS TO START",
+  "ruleTime": "{n} SECONDS",
+  "rulePieces": "ARRANGE {n} PIECES",
+  "ruleHow": "TAP A PIECE, THEN THE BOARD",
+  "time": "TIME",
+  "placed": "PLACED",
+  "hintStart": "TAP A PIECE TO BEGIN",
+  "hintPlace": "TAP THE BOARD TO PLACE IT",
+  "hintWrong": "NOT RIGHT YET - CHECK AGAIN",
+  "win": "YOU WIN!",
+  "lose": "TIME'S UP!",
+  "fastest": "FASTEST TIME",
+  "seconds": "SECONDS",
+  "noRecord": "NO ONE HAS WON YET",
+  "timeUsed": "TIME {n} SECONDS",
+  "newRecord": "NEW RECORD!",
+  "correctOf": "CORRECT {n}/{total}"
+}

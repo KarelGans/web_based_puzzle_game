@@ -1,0 +1,29 @@
+{
+  "title": "PICTURE PUZZLE",
+  "language": "id",
+  "game": {
+    "timeLimitSeconds": 120,
+    "startTimerOnFirstTap": true,
+    "resultSeconds": 4
+  },
+  "puzzle": {
+    "columns": 4,
+    "rows": 3,
+    "images": [
+      "assets/puzzles/1.jpg",
+      "assets/puzzles/2.jpg",
+      "assets/puzzles/3.jpg",
+      "assets/puzzles/4.jpg",
+      "assets/puzzles/5.jpg"
+    ],
+    "showGuide": true,
+    "guideOpacity": 0.3
+  },
+  "ui": {
+    "hideMouseCursor": false
+  },
+  "server": {
+    "host": "127.0.0.1",
+    "port": 3001
+  }
+}

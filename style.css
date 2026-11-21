@@ -1,0 +1,415 @@
+@font-face {
+  font-family: 'Bungee';
+  src: url('fonts/Bungee-Regular.ttf') format('truetype');
+  font-display: block;
+}
+
+:root {
+  --blue: #003da5;
+  --blue-deep: #001f5c;
+  --blue-light: #4f86e8;
+  --red: #e8000d;
+  --red-deep: #8f0008;
+  --yellow: #ffd21f;
+  --yellow-deep: #b88a00;
+  --green: #20d46a;
+  --green-deep: #0c8a40;
+  --ink: #06103a;
+  --white: #fff;
+  --board-w: 960px; /* the puzzle picture is landscape 16:9 ... */
+  --board-h: 540px; /* ... inside the portrait page */
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  -webkit-tap-highlight-color: transparent;
+  -webkit-user-select: none;
+  user-select: none;
+  -webkit-touch-callout: none;
+}
+
+html, body {
+  height: 100%;
+  overflow: hidden;
+  background: var(--blue) url('src/background.png') center / cover no-repeat;
+  font-family: 'Bungee', 'Arial Black', Impact, sans-serif;
+  color: var(--white);
+  touch-action: manipulation;
+  overscroll-behavior: none;
+}
+
+body.no-cursor, body.no-cursor * { cursor: none !important; }
+
+/* ---------- stage: always portrait ---------- */
+#stage {
+  position: fixed;
+  left: 50%;
+  top: 50%;
+  width: 1080px;
+  height: 1920px;
+  transform-origin: center center;
+  transform: translate(-50%, -50%) scale(var(--scale, 1));
+  overflow: hidden;
+}
+
+.screen {
+  position: absolute;
+  inset: 0;
+  display: none;
+}
+.screen.active {
+  display: flex;
+  animation: screen-in 0.35s ease-out;
+}
+
+/* ---------- shared arcade bits ---------- */
+.stroke {
+  -webkit-text-stroke: 14px var(--ink);
+  paint-order: stroke fill;
+  text-shadow: 0 10px 0 var(--ink);
+  letter-spacing: 2px;
+}
+
+.panel {
+  background: rgba(4, 14, 66, 0.92);
+  border: 10px solid var(--yellow);
+  border-radius: 28px;
+  box-shadow: 0 0 0 8px var(--ink), 0 18px 0 8px var(--ink), 0 0 60px rgba(255, 210, 31, 0.35);
+  padding: 0 34px 34px;
+  position: relative;
+}
+.panel-title {
+  display: inline-block;
+  position: relative;
+  top: -30px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: var(--yellow);
+  color: var(--ink);
+  border: 8px solid var(--ink);
+  border-radius: 16px;
+  padding: 10px 44px 6px;
+  font-size: 54px;
+  white-space: nowrap;
+  font-weight: normal;
+}
+
+/* ---------- 1. idle ---------- */
+#screen-idle {
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-evenly;
+  padding: 60px 60px 70px;
+}
+.idle-main {
+  width: 960px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 34px;
+}
+.title {
+  font-size: 164px;
+  line-height: 0.95;
+  text-align: center;
+  font-weight: normal;
+  -webkit-text-stroke: 16px var(--ink);
+  paint-order: stroke fill;
+  text-shadow: 0 12px 0 var(--ink);
+}
+.title span { display: block; }
+.title .l1 { color: var(--white); }
+.title .l2 { color: var(--yellow); }
+
+/* three of the landscape pictures, fanned out like cards */
+.fan {
+  position: relative;
+  width: 960px;
+  height: 250px;
+  margin-top: 6px;
+}
+.fan .fan-card {
+  position: absolute;
+  bottom: -20px;
+  left: 50%;
+  width: 380px;
+  height: 214px;
+  margin-left: -190px;
+  border: 8px solid var(--white);
+  border-radius: 16px;
+  box-shadow: 0 0 0 6px var(--ink), 0 14px 0 6px var(--ink);
+  overflow: hidden;
+  background: var(--blue-deep);
+  transform-origin: 50% 120%;
+  animation: bob 2.6s ease-in-out infinite;
+}
+.fan .fan-card img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.fan .fan-card:nth-child(1) { transform: translateX(-270px) rotate(-12deg); animation-delay: 0s; }
+.fan .fan-card:nth-child(2) { transform: translateY(-14px); animation-delay: 0.4s; z-index: 2; }
+.fan .fan-card:nth-child(3) { transform: translateX(270px) rotate(12deg); animation-delay: 0.8s; }
+
+.start-btn {
+  margin-top: 28px;
+  font-size: 84px;
+  padding: 34px 78px 28px;
+  background: var(--red);
+  border: 10px solid var(--ink);
+  border-radius: 30px;
+  box-shadow: 0 16px 0 var(--red-deep), 0 16px 0 10px var(--ink), inset 0 8px 0 rgba(255, 255, 255, 0.3);
+  text-shadow: 0 6px 0 var(--red-deep);
+  white-space: nowrap;
+}
+.blink { animation: blink 1.2s steps(1, end) infinite; }
+
+.rules {
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 16px;
+  margin-top: 8px;
+}
+.rules li {
+  background: var(--ink);
+  border: 5px solid var(--blue-light);
+  border-radius: 14px;
+  padding: 14px 22px 10px;
+  font-size: 26px;
+  color: var(--yellow);
+  white-space: nowrap;
+}
+
+#screen-idle .panel { width: 860px; margin-top: 20px; }
+
+/* the high score: the fastest winning time */
+.record { padding-top: 6px; }
+.record-value { display: flex; align-items: baseline; justify-content: center; gap: 22px; }
+.record-value b { font-size: 150px; font-weight: normal; line-height: 1.1; color: var(--yellow); letter-spacing: 4px; }
+.record-value span { font-size: 40px; color: var(--blue-light); }
+.record-none { display: none; text-align: center; font-size: 28px; color: var(--blue-light); margin-top: -6px; }
+.record.empty .record-value b { opacity: 0.35; }
+.record.empty .record-none { display: block; }
+.record.fresh { animation: you-pulse 0.9s ease-in-out 5 alternate; }
+.record.fresh .record-value b { color: var(--green); }
+
+/* ---------- 2. game ---------- */
+#screen-game { flex-direction: column; }
+
+.hud {
+  position: absolute;
+  top: 26px;
+  left: 40px;
+  right: 40px;
+  height: 112px;
+  z-index: 10;
+  display: flex;
+  align-items: stretch;
+  justify-content: space-between;
+  gap: 20px;
+}
+.hud-box {
+  position: relative;
+  flex: 1;
+  min-width: 0;
+  padding: 8px 28px 0;
+  background: var(--ink);
+  border: 7px solid var(--yellow);
+  border-radius: 20px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  box-shadow: 0 8px 0 rgba(0, 0, 0, 0.5);
+}
+.hud-label { font-size: 22px; color: var(--blue-light); line-height: 1; }
+.hud-value { font-size: 58px; line-height: 1.05; color: var(--white); font-variant-numeric: tabular-nums; }
+.time-box.low { border-color: var(--red); animation: low-time 0.5s steps(2, jump-none) infinite; }
+.time-box.low .hud-value { color: #ff5560; }
+
+.timebar {
+  position: absolute;
+  top: 156px;
+  left: 40px;
+  right: 40px;
+  height: 26px;
+  z-index: 10;
+  background: var(--ink);
+  border: 5px solid var(--ink);
+  border-radius: 14px;
+  overflow: hidden;
+}
+.timebar-fill {
+  height: 100%;
+  width: 100%;
+  background: linear-gradient(to bottom, #7dffb0, var(--green));
+  border-radius: 8px;
+  transform-origin: left center;
+}
+.timebar-fill.low { background: linear-gradient(to bottom, #ff8a92, var(--red)); }
+
+/* The whole playfield is one layer the size of the stage; app.js places the board, the tray and every piece
+   on it, and reads taps from it. */
+.play { position: absolute; inset: 0; }
+.play > * { pointer-events: none; }
+
+.hint {
+  position: absolute;
+  top: 200px;
+  left: 0;
+  width: 100%;
+  height: 56px;
+  display: grid;
+  place-items: center;
+  font-size: 38px;
+  color: var(--yellow);
+  text-align: center;
+  white-space: nowrap;
+  -webkit-text-stroke: 8px var(--ink);
+  paint-order: stroke fill;
+  text-shadow: 0 6px 0 var(--ink);
+}
+.hint.wait { animation: blink 1.2s steps(1, end) infinite; }
+.hint.warn { color: #ff5560; }
+.hint.warn.again { animation: warn-pop 0.45s ease-out; }
+
+/* the empty board: a faint copy of the picture and the outline of every spot */
+.board-frame {
+  position: absolute;
+  border: 10px solid var(--yellow);
+  border-radius: 28px;
+  padding: 12px;
+  background: rgba(4, 14, 66, 0.92);
+  box-shadow: 0 0 0 8px var(--ink), 0 18px 0 8px var(--ink), 0 0 60px rgba(255, 210, 31, 0.35);
+}
+.board-frame.solved { animation: solved-glow 0.9s ease-out; }
+.board-frame.warn { animation: warn-glow 0.9s ease-out; }
+.board-field { position: relative; width: 960px; height: 540px; }
+.board-ghost { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block; }
+.slot { position: absolute; border: 3px dashed rgba(255, 255, 255, 0.3); }
+
+/* where the loose pieces wait */
+.tray {
+  position: absolute;
+  border: 6px dashed rgba(255, 255, 255, 0.35);
+  border-radius: 28px;
+  background: rgba(4, 14, 66, 0.55);
+}
+
+/* ---- jigsaw pieces ----
+   Each piece is an SVG: the picture clipped to the piece's outline (body + knobs). */
+.piece {
+  position: absolute;
+  left: 0;
+  top: 0;
+  z-index: 2;
+  transform-origin: 0 0;
+  transition: transform 0.4s cubic-bezier(0.3, 1.1, 0.5, 1);
+}
+.piece.on-board { z-index: 3; }
+.piece.moving { z-index: 5; }
+.piece.selected { z-index: 6; }
+.piece svg {
+  display: block;
+  overflow: visible;
+  filter: drop-shadow(0 6px 0 rgba(6, 16, 58, 0.85));
+  transition: transform 0.15s ease-out, filter 0.2s;
+}
+.edge-ink { fill: none; stroke: var(--ink); stroke-width: 12; stroke-linejoin: round; }
+.edge-white { fill: none; stroke: var(--white); stroke-width: 5; stroke-linejoin: round; transition: stroke 0.2s; }
+
+.piece.selected svg {
+  transform: scale(1.06);
+  transform-origin: 50% 50%;
+  filter: drop-shadow(0 0 22px var(--yellow)) drop-shadow(0 8px 0 rgba(6, 16, 58, 0.85));
+}
+.piece.selected .edge-white { stroke: var(--yellow); stroke-width: 9; }
+
+/* only shown at the very end, when the board is checked */
+.mark { display: none; }
+.mark circle { stroke: var(--ink); stroke-width: 5; }
+.mark text { font: 900 42px Arial, sans-serif; text-anchor: middle; fill: var(--ink); }
+.mark-ok circle { fill: var(--green); }
+.mark-bad circle { fill: #ff5560; }
+.piece.ok .mark-ok, .piece.bad .mark-bad { display: block; }
+.piece.ok .edge-white { stroke: var(--green); stroke-width: 8; }
+.piece.bad .edge-white { stroke: #ff5560; stroke-width: 8; }
+.piece.ok svg { filter: drop-shadow(0 0 18px rgba(32, 212, 106, 0.95)); }
+.piece.bad svg { filter: drop-shadow(0 0 18px rgba(255, 85, 96, 0.9)); }
+
+#pieces { transition: opacity 0.6s ease-out; }
+#pieces.fade { opacity: 0; }
+
+/* the finished picture fades in over the pieces, closing the cuts */
+.board-full {
+  position: absolute;
+  z-index: 8;
+  width: 960px;
+  height: 540px;
+  object-fit: cover;
+  opacity: 0;
+  transition: opacity 0.6s ease-out;
+}
+.board-full.show { opacity: 1; }
+
+.banner {
+  position: absolute;
+  inset: 0;
+  display: none;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 30px;
+  padding: 0 40px;
+  background: rgba(0, 10, 60, 0.7);
+  font-size: 180px;
+  text-align: center;
+  line-height: 1.05;
+  z-index: 20;
+  -webkit-text-stroke: 20px var(--ink);
+  paint-order: stroke fill;
+  text-shadow: 0 16px 0 var(--ink);
+}
+.banner.show { display: flex; animation: banner-in 0.45s cubic-bezier(0.3, 1.5, 0.5, 1); }
+.banner.win { color: var(--green); }
+.banner.lose { color: var(--red); }
+.banner-sub { font-size: 70px; color: var(--white); -webkit-text-stroke: 16px var(--ink); text-shadow: 0 8px 0 var(--ink); }
+.banner-record { font-size: 96px; color: var(--yellow); -webkit-text-stroke: 18px var(--ink); text-shadow: 0 10px 0 var(--ink); animation: blink 0.8s steps(1, end) infinite; }
+
+/* ---------- animations ---------- */
+@keyframes screen-in { from { opacity: 0; transform: scale(1.03); } to { opacity: 1; transform: none; } }
+@keyframes blink { 0%, 60% { opacity: 1; } 61%, 100% { opacity: 0.45; } }
+@keyframes bob { 0%, 100% { margin-top: 0; } 50% { margin-top: -14px; } }
+@keyframes banner-in { 0% { transform: scale(0.2) rotate(-8deg); opacity: 0; } 100% { transform: none; opacity: 1; } }
+@keyframes match-pop { 0% { transform: scale(1); } 40% { transform: scale(1.08); } 100% { transform: scale(1); } }
+@keyframes solved-glow {
+  0% { box-shadow: 0 0 0 8px var(--ink), 0 18px 0 8px var(--ink), 0 0 60px rgba(255, 210, 31, 0.35); }
+  40% { box-shadow: 0 0 0 8px var(--ink), 0 18px 0 8px var(--ink), 0 0 120px 30px rgba(32, 212, 106, 0.95); }
+  100% { box-shadow: 0 0 0 8px var(--ink), 0 18px 0 8px var(--ink), 0 0 60px rgba(32, 212, 106, 0.6); }
+}
+@keyframes warn-pop { 0% { transform: scale(0.7); } 60% { transform: scale(1.12); } 100% { transform: scale(1); } }
+@keyframes warn-glow {
+  0%, 100% { border-color: var(--yellow); box-shadow: 0 0 0 8px var(--ink), 0 18px 0 8px var(--ink), 0 0 60px rgba(255, 210, 31, 0.35); }
+  25%, 70% { border-color: #ff5560; box-shadow: 0 0 0 8px var(--ink), 0 18px 0 8px var(--ink), 0 0 90px 20px rgba(255, 85, 96, 0.85); }
+}
+@keyframes low-time { 0% { background: var(--ink); } 100% { background: #5a0010; } }
+@keyframes you-pulse { from { box-shadow: 0 0 0 rgba(32, 212, 106, 0); } to { box-shadow: 0 0 30px rgba(32, 212, 106, 0.9); } }
+
+/* ---------- startup error (config.json missing / page opened the wrong way) ---------- */
+.load-error {
+  position: absolute;
+  inset: 0;
+  z-index: 60;
+  display: none;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 28px;
+  padding: 0 70px;
+  text-align: center;
+  background: var(--ink);
+}
+.load-error.show { display: flex; }
+.load-error h2 { font-size: 64px; font-weight: normal; color: #ff5560; -webkit-text-stroke: 10px var(--ink); paint-order: stroke fill; }
+.load-error p { font-family: Arial, sans-serif; font-size: 34px; line-height: 1.4; color: var(--white); }
+.load-error .detail { font-size: 28px; color: var(--yellow); }

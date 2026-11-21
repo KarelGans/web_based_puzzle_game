@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+  <title>Picture Puzzle</title>
+  <link rel="preload" href="fonts/Bungee-Regular.ttf" as="font" type="font/ttf" crossorigin>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <!-- Fixed-size portrait stage (1080x1920), scaled to fit the screen. The puzzle picture inside it is landscape.
+       Texts marked data-i18n come from lang/<language>.json. -->
+  <main id="stage">
+
+    <!-- 1. IDLE -->
+    <section id="screen-idle" class="screen">
+      <div class="idle-main">
+        <h1 class="title"><span class="l1" id="title-1"></span><span class="l2" id="title-2"></span></h1>
+        <div class="fan" id="fan"></div>
+        <div class="start-btn blink" id="start-btn" data-i18n="start"></div>
+        <ul class="rules" id="rules"></ul>
+      </div>
+      <aside class="panel record empty" id="record">
+        <h2 class="panel-title" data-i18n="fastest"></h2>
+        <div class="record-value"><b id="record-time">--.-</b><span data-i18n="seconds"></span></div>
+        <div class="record-none" data-i18n="noRecord"></div>
+      </aside>
+    </section>
+
+    <!-- 2. GAME -->
+    <section id="screen-game" class="screen">
+      <header class="hud">
+        <div class="hud-box time-box" id="time-box">
+          <span class="hud-label" data-i18n="time"></span>
+          <span class="hud-value" id="time">120.0</span>
+        </div>
+        <div class="hud-box">
+          <span class="hud-label" data-i18n="placed"></span>
+          <span class="hud-value" id="placed">0/12</span>
+        </div>
+      </header>
+      <div class="timebar"><div class="timebar-fill" id="timebar"></div></div>
+
+      <!-- The board (landscape), the tray with the loose pieces, and the pieces themselves.
+           Their positions are set by app.js. Tap a piece, then tap the board (or the tray) to move it there. -->
+      <div class="play" id="play">
+        <div class="hint" id="hint"></div>
+        <div class="board-frame" id="board"><div class="board-field" id="board-field"></div></div>
+        <div class="tray" id="tray"></div>
+        <div id="pieces"></div>
+        <img class="board-full" id="board-full" alt="" draggable="false">
+      </div>
+      <div class="banner" id="banner"></div>
+    </section>
+
+    <!-- Shown only if config.json can't be loaded (e.g. the file was opened directly). Both languages,
+         because the language setting itself lives in the file that failed to load. -->
+    <div class="load-error" id="load-error">
+      <h2>CAN'T START THE GAME<br>TIDAK BISA MEMULAI GAME</h2>
+      <p>Open this page with VS Code Live Server (right-click index.html, then Open with Live Server) or run <b>node server.js</b>. Opening the file by double-clicking it won't work.</p>
+      <p>Buka halaman ini lewat Live Server di VS Code (klik kanan index.html, lalu Open with Live Server) atau jalankan <b>node server.js</b>. Membuka file dengan klik dua kali tidak akan berfungsi.</p>
+      <p class="detail" id="load-error-detail"></p>
+    </div>
+  </main>
+
+  <script src="highscore.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

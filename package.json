@@ -1,0 +1,9 @@
+{
+  "name": "puzzle-game",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Touchscreen picture puzzle game with a local leaderboard",
+  "scripts": {
+    "start": "node server.js"
+  }
+}
