@@ -352,6 +352,26 @@ body.no-cursor, body.no-cursor * { cursor: none !important; }
 }
 .board-full.show { opacity: 1; }
 
+/* bottom-left corner: gives up the game and goes back to the idle screen */
+.cancel-btn {
+  position: absolute;
+  left: 40px;
+  bottom: 30px;
+  z-index: 10;
+  font-family: inherit;
+  font-size: 40px;
+  color: var(--white);
+  background: linear-gradient(to bottom, #ff7a82, var(--red));
+  border: 7px solid var(--ink);
+  border-radius: 20px;
+  box-shadow: 0 10px 0 var(--ink);
+  padding: 18px 34px 12px;
+  text-shadow: 0 4px 0 var(--red-deep);
+  cursor: pointer;
+  transition: transform 0.05s, box-shadow 0.05s;
+}
+.cancel-btn:active { transform: translateY(8px); box-shadow: 0 2px 0 var(--ink); }
+
 .banner {
   position: absolute;
   inset: 0;

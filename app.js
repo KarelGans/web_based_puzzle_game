@@ -337,7 +337,7 @@ $('#screen-idle').addEventListener('pointerdown', () => {
 const LAYOUT = {
   board: { x: 60, y: 298 },                 // top-left corner of the 960x540 puzzle area
   frame: 22,                                // frame border + padding around the puzzle area
-  tray: { x: 60, y: 940, w: 960, h: 900 },  // where the loose pieces wait
+  tray: { x: 60, y: 940, w: 960, h: 820 },  // where the loose pieces wait (the cancel button sits below it)
   trayFrame: 20,                            // tray border + padding around that area
 };
 const TAB_REACH = 0.3; // the furthest a knob can stick out of a piece, as a share of the edge it sits on
@@ -350,6 +350,7 @@ const barEl = $('#timebar');
 const playEl = $('#play');
 const boardEl = $('#board');
 const trayEl = $('#tray');
+const cancelBtn = $('#cancel-btn');
 
 const cellsOf = (zone) => game.cells[zone];
 const placedCount = () => game.cells.board.filter((id) => id !== null).length;
@@ -554,6 +555,7 @@ function startGame() {
   full.style.left = `${LAYOUT.board.x}px`;
   full.style.top = `${LAYOUT.board.y}px`;
 
+  cancelBtn.hidden = false;
   barEl.style.transform = 'scaleX(1)';
   timeBox.classList.remove('low');
   barEl.classList.remove('low');
@@ -679,6 +681,7 @@ function onTap(hit) {
 
   if (isFull() && isSolved()) { // the last piece went in and everything is right: no button to press
     game.finished = true;       // from this moment taps are ignored and the clock stands still
+    cancelBtn.hidden = true;
     cancel('tick');
     game.timeLeftMs = game.deadline - performance.now();
     later(() => endGame('solved'), 500); // let the last piece slide into place first
@@ -705,11 +708,20 @@ function refreshHint(justMoved = false) {
   }
 }
 
+// ----- cancel: give up and go back to the idle screen. Nothing is saved. -----
+cancelBtn.addEventListener('pointerdown', (e) => {
+  e.preventDefault();
+  if (!game || game.finished) return;
+  game.finished = true; // the clock and the taps stop
+  enterIdle();          // leaving the screen also cancels every pending timer
+});
+
 // ----- the end: the moment every piece is checked -----
 // 'solved' = the board was filled correctly, 'time' = the clock ran out.
 // A win is timed (the fastest win is the high score); then the result shows and the game goes back to idle.
 function endGame(reason) {
   game.finished = true;
+  cancelBtn.hidden = true;
   cancel('tick');
   deselect();
   setHint('');

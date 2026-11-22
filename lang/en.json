@@ -5,6 +5,7 @@
   "ruleHow": "TAP A PIECE, THEN THE BOARD",
   "time": "TIME",
   "placed": "PLACED",
+  "cancel": "CANCEL",
   "hintStart": "TAP A PIECE TO BEGIN",
   "hintPlace": "TAP THE BOARD TO PLACE IT",
   "hintWrong": "NOT RIGHT YET - CHECK AGAIN",
