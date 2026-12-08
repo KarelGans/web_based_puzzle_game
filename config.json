@@ -10,11 +10,9 @@
     "columns": 4,
     "rows": 3,
     "images": [
-      "assets/puzzles/1.jpg",
-      "assets/puzzles/2.jpg",
-      "assets/puzzles/3.jpg",
-      "assets/puzzles/4.jpg",
-      "assets/puzzles/5.jpg"
+      "assets/puzzles/6.jpg",
+      "assets/puzzles/7.jpg",
+      "assets/puzzles/8.jpg"
     ],
     "showGuide": true,
     "guideOpacity": 0.3
