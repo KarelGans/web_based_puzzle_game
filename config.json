@@ -2,7 +2,7 @@
   "title": "PICTURE PUZZLE",
   "language": "id",
   "game": {
-    "timeLimitSeconds": 120,
+    "timeLimitSeconds": 35,
     "startTimerOnFirstTap": true,
     "resultSeconds": 4
   },
